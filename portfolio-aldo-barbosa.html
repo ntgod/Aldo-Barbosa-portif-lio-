@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aldo Barbosa — Gestor de Tráfego & Product Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12171c;
+    --ink-soft:#1b2229;
+    --ink-line:#2a333c;
+    --paper:#f4efe4;
+    --paper-ink:#2b241a;
+    --paper-line:#d8cfb8;
+    --amber:#e8a33d;
+    --teal:#4f8a73;
+    --muted:#8b94a0;
+    --white:#f7f5f0;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'IBM Plex Sans', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--white);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:var(--ink); }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- top label bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--ink-line);
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--muted);
+    padding:16px 0;
+  }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; }
+  .topbar .dot{ color:var(--teal); }
+
+  /* ---------- hero: receipt ticket ---------- */
+  .hero{
+    padding:64px 24px 40px;
+    display:flex;
+    justify-content:center;
+  }
+  .ticket{
+    background:var(--paper);
+    color:var(--paper-ink);
+    width:100%;
+    max-width:460px;
+    padding:36px 30px 28px;
+    position:relative;
+    font-family:var(--mono);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+    opacity:0;
+    transform:translateY(18px);
+    animation:rise .7s ease forwards;
+  }
+  @keyframes rise{ to{ opacity:1; transform:translateY(0);} }
+  .ticket::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-11px;
+    height:22px;
+    background:
+      radial-gradient(circle at 8px 0, transparent 9px, var(--paper) 10px) 0 -11px / 22px 22px repeat-x;
+  }
+  .ticket-brand{
+    text-align:center;
+    font-size:11px;
+    letter-spacing:.22em;
+    color:#77705c;
+    margin-bottom:4px;
+  }
+  .ticket-name{
+    text-align:center;
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:26px;
+    line-height:1.15;
+    margin:6px 0 6px;
+    color:#1c1710;
+  }
+  .ticket-role{
+    text-align:center;
+    font-size:12.5px;
+    line-height:1.6;
+    color:#4a4130;
+    margin-bottom:22px;
+  }
+  .ticket-hr{
+    border:none;
+    border-top:1px dashed var(--paper-line);
+    margin:18px 0;
+  }
+  .ticket-line{
+    display:flex;
+    justify-content:space-between;
+    font-size:12.5px;
+    padding:5px 0;
+    color:#3a3223;
+  }
+  .ticket-line b{ font-weight:700; color:#1c1710; }
+  .ticket-total{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px dashed var(--paper-line);
+    font-size:13px;
+  }
+  .ticket-total .n{
+    font-size:20px;
+    font-weight:700;
+    color:#1c1710;
+  }
+  .ticket-cta{
+    margin-top:24px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.05em;
+    font-weight:700;
+    padding:11px 16px;
+    text-decoration:none;
+    display:inline-block;
+    border:1.5px solid transparent;
+  }
+  .btn-primary{ background:var(--teal); color:var(--white); }
+  .btn-ghost{ background:transparent; color:#1c1710; border-color:var(--paper-ink); }
+  .stamp{
+    position:absolute;
+    top:26px; right:-14px;
+    transform:rotate(11deg);
+    border:2px solid var(--teal);
+    color:var(--teal);
+    font-family:var(--mono);
+    font-weight:800;
+    font-size:11px;
+    letter-spacing:.12em;
+    padding:4px 8px;
+    opacity:.85;
+  }
+
+  /* ---------- section shell ---------- */
+  section{ padding:56px 0; }
+  .kicker{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--amber);
+    margin:0 0 10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .kicker::before{ content:""; width:22px; height:1px; background:var(--amber); }
+  h2{
+    font-family:var(--sans);
+    font-size:26px;
+    margin:0 0 20px;
+    color:var(--white);
+  }
+  .lead{
+    font-size:15.5px;
+    line-height:1.75;
+    color:#c7cdd4;
+    max-width:640px;
+  }
+
+  /* ---------- about strip ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .stat-list{ display:flex; flex-direction:column; gap:0; }
+  .stat-row{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--ink-line);
+    font-family:var(--mono);
+  }
+  .stat-row .num{ font-size:20px; font-weight:700; color:var(--amber); }
+  .stat-row .lbl{ font-size:12px; color:var(--muted); align-self:center; letter-spacing:.02em; }
+
+  /* ---------- featured project as "nota" ---------- */
+  .invoice{
+    background:var(--ink-soft);
+    border:1px solid var(--ink-line);
+    padding:0;
+    overflow:hidden;
+  }
+  .invoice-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:26px 28px 20px;
+    border-bottom:1px solid var(--ink-line);
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .invoice-head h3{
+    font-size:20px;
+    margin:0 0 6px;
+    font-family:var(--sans);
+  }
+  .invoice-head p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--muted);
+    max-width:420px;
+  }
+  .tag-num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.06em;
+  }
+  .invoice-body{ padding:6px 28px 8px; }
+  .item{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    padding:14px 0;
+    border-bottom:1px dashed var(--ink-line);
+    font-size:13.5px;
+  }
+  .item:last-child{ border-bottom:none; }
+  .item-desc{ color:#dde2e7; line-height:1.5; }
+  .status{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.08em;
+    font-weight:700;
+    padding:3px 8px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .status.done{ color:var(--teal); border:1px solid var(--teal); }
+  .status.wip{ color:var(--amber); border:1px solid var(--amber); }
+  .invoice-foot{
+    padding:20px 28px 26px;
+    border-top:1px solid var(--ink-line);
+  }
+  .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .chip{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+    border:1px solid var(--ink-line);
+    padding:5px 9px;
+  }
+  .quote{
+    font-size:14.5px;
+    line-height:1.8;
+    color:#c7cdd4;
+    font-style:italic;
+    border-left:2px solid var(--amber);
+    padding-left:16px;
+    margin:20px 0 0;
+  }
+
+  /* ---------- cases ---------- */
+  .cases{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .case{
+    background:var(--ink-soft);
+    border:1px solid var(--ink-line);
+    padding:22px 20px;
+  }
+  .case .yr{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--amber);
+    letter-spacing:.08em;
+  }
+  .case h4{
+    font-size:15.5px;
+    margin:8px 0 10px;
+    font-family:var(--sans);
+  }
+  .case p{
+    font-size:13px;
+    line-height:1.65;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  .case .result{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--white);
+    border-top:1px dashed var(--ink-line);
+    padding-top:12px;
+  }
+  .case .result b{ color:var(--teal); }
+
+  /* ---------- skills ---------- */
+  .skill-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+  .skill-group h5{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--amber);
+    margin:0 0 12px;
+  }
+  .skill-group .chip{ margin:0 8px 8px 0; display:inline-block; }
+
+  /* ---------- footer / barcode contact ---------- */
+  footer{
+    border-top:1px solid var(--ink-line);
+    padding:48px 0 40px;
+    margin-top:20px;
+  }
+  .foot-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .foot-links{ display:flex; flex-direction:column; gap:8px; font-size:14px; }
+  .foot-links a{ text-decoration:none; }
+  .foot-links a:hover{ color:var(--amber); }
+  .barcode{ display:flex; align-items:flex-end; gap:1.5px; height:40px; }
+  .barcode span{ background:var(--white); width:2px; }
+  .foot-note{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--muted);
+    text-align:right;
+    margin-top:6px;
+    letter-spacing:.05em;
+  }
+
+  @media (max-width:760px){
+    .about-grid, .skill-cols{ grid-template-columns:1fr; }
+    .cases{ grid-template-columns:1fr; }
+    .invoice-head{ flex-direction:column; }
+  }
+
+  [data-reveal]{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  [data-reveal].in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>ALDO BARBOSA <span class="dot">·</span> PORTFÓLIO</span>
+    <span>BRUMADINHO, MG — BR</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="ticket">
+    <div class="stamp">DISPONÍVEL</div>
+    <div class="ticket-brand">— COMPROVANTE DE EXPERIÊNCIA —</div>
+    <div class="ticket-name">Aldo Barbosa<br>da Silva Neto</div>
+    <div class="ticket-role">Gestor de Tráfego · Desenvolvedor<br>No-Code/Low-Code com IA · Product Owner</div>
+    <hr class="ticket-hr">
+    <div class="ticket-line"><span>Anos gerindo tráfego pago</span><b>7</b></div>
+    <div class="ticket-line"><span>Investimento publicitário administrado</span><b>R$ 250.000+</b></div>
+    <div class="ticket-line"><span>Empresas atendidas</span><b>50+</b></div>
+    <div class="ticket-line"><span>Sistema completo entregue (PDV)</span><b>1</b></div>
+    <div class="ticket-total">
+      <span>PRONTO PARA</span>
+      <span class="n">NOVO DESAFIO</span>
+    </div>
+    <div class="ticket-cta">
+      <a class="btn btn-primary" href="https://wa.me/5521979457355" target="_blank" rel="noopener">FALAR NO WHATSAPP</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/aldo-barbosa-b114452a7" target="_blank" rel="noopener">LINKEDIN</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="sobre" data-reveal>
+    <p class="kicker">SOBRE</p>
+    <div class="about-grid">
+      <p class="lead">
+        Passei sete anos gerindo tráfego pago para mais de 50 empresas — administrando
+        orçamento real, testando hipóteses e respondendo por resultado. Nos últimos meses
+        apliquei essa mesma lógica de especificar, testar e corrigir para tirar do papel um
+        sistema de ponto de venda completo, usando ferramentas de IA para construir o que
+        antes exigiria um time de desenvolvimento. Não escrevo cada linha de código — mas
+        decido o que o produto precisa fazer, testo em condição real de uso e cobro correção
+        até funcionar. É esse processo que eu levo para qualquer time.
+      </p>
+      <div class="stat-list">
+        <div class="stat-row"><span class="lbl">Certificação Facebook Blueprint</span><span class="num">2025</span></div>
+        <div class="stat-row"><span class="lbl">Formação em andamento</span><span class="num">Seg. Cibernética</span></div>
+        <div class="stat-row"><span class="lbl">Ferramentas de produto</span><span class="num">Lovable / Replit</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projeto" data-reveal>
+    <p class="kicker">PROJETO EM DESTAQUE</p>
+    <h2>Sistema PDV — Outlet Brumadinho</h2>
+    <div class="invoice">
+      <div class="invoice-head">
+        <div>
+          <h3>Ponto de venda completo, do zero ao deploy</h3>
+          <p>Loja multi-segmento (roupas, calçados, eletrônicos, móveis). Especificação,
+             testes e correção conduzidos de ponta a ponta por mim.</p>
+        </div>
+        <span class="tag-num">NF-001 / PRODUTO</span>
+      </div>
+      <div class="invoice-body">
+        <div class="item">
+          <span class="item-desc">Controle de acesso por perfil — admin, vendedor e caixa vendo só o que precisam</span>
+          <span class="status done">CONCLUÍDO</span>
+        </div>
+        <div class="item">
+          <span class="item-desc">Crediário com alerta visual de prazo e cobrança automática via WhatsApp</span>
+          <span class="status done">CONCLUÍDO</span>
+        </div>
+        <div class="item">
+          <span class="item-desc">Emissão de etiqueta com código de barras EAN-13 lido pela bipadora</span>
+          <span class="status done">CONCLUÍDO</span>
+        </div>
+        <div class="item">
+          <span class="item-desc">Indicador de margem de lucro em tempo real no fechamento de caixa</span>
+          <span class="status done">CONCLUÍDO</span>
+        </div>
+        <div class="item">
+          <span class="item-desc">Sincronização entre navegador, app mobile (PWA) e instalador desktop Windows</span>
+          <span class="status done">CONCLUÍDO</span>
+        </div>
+        <div class="item">
+          <span class="item-desc">Sistema de leilão para itens parados em estoque, com acesso restrito por senha própria</span>
+          <span class="status wip">EM EVOLUÇÃO</span>
+        </div>
+      </div>
+      <div class="invoice-foot">
+        <p class="quote">
+          "O maior aprendizado não foi construir — foi encontrar o sistema quebrado em
+          produção (dois dispositivos fora de sincronia, cadastro que não salvava) e ter
+          que decidir, testar hipótese e cobrar correção até funcionar de verdade."
+        </p>
+        <div class="stack">
+          <span class="chip">React 18</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Vite</span>
+          <span class="chip">IndexedDB / Dexie</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">shadcn/ui</span>
+          <span class="chip">Electron</span>
+          <span class="chip">PHP (Hostinger)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" data-reveal>
+    <p class="kicker">CASES DE TRÁFEGO PAGO</p>
+    <h2>Resultado, não promessa</h2>
+    <div class="cases">
+      <div class="case">
+        <span class="yr">2023 → 2026</span>
+        <h4>Indústria de revestimentos<br>(náutico / automotivo)</h4>
+        <p>Gestão completa de Meta Ads, Google Ads e Google Analytics para fabricante do
+           setor industrial, com foco em autoridade de marca e geração de demanda.</p>
+        <div class="result">Instagram: 585 → <b>2.239 seguidores</b></div>
+      </div>
+      <div class="case">
+        <span class="yr">Lançamento</span>
+        <h4>Infoproduto — saúde<br>animal</h4>
+        <p>Campanha de lançamento de 30 dias com 1 semana adicional de recuperação de
+           carrinho. Pixel não capturava parte das finalizações — validei e confirmei
+           vendas manualmente para garantir leitura real de ROI.</p>
+        <div class="result">Resultado <b>validado manualmente</b> além do pixel</div>
+      </div>
+      <div class="case">
+        <span class="yr">Contínuo</span>
+        <h4>E-commerce de<br>semijoias</h4>
+        <p>Gestão de campanhas Meta e Google Ads para loja online de bijuterias e
+           semijoias, com foco em performance de conversão.</p>
+        <div class="result">Gestão <b>ativa de mídia paga</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" data-reveal>
+    <p class="kicker">FERRAMENTAS</p>
+    <h2>O que uso no dia a dia</h2>
+    <div class="skill-cols">
+      <div class="skill-group">
+        <h5>TRÁFEGO & DADOS</h5>
+        <span class="chip">Meta Ads</span>
+        <span class="chip">Google Ads</span>
+        <span class="chip">Google Analytics</span>
+        <span class="chip">Pixel / API de Conversão</span>
+        <span class="chip">Testes A/B</span>
+        <span class="chip">SEO</span>
+      </div>
+      <div class="skill-group">
+        <h5>PRODUTO & CONSTRUÇÃO</h5>
+        <span class="chip">Lovable</span>
+        <span class="chip">Replit</span>
+        <span class="chip">React / TypeScript</span>
+        <span class="chip">Tailwind CSS</span>
+        <span class="chip">HTML / CSS / JS</span>
+        <span class="chip">WordPress</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-links">
+        <a href="https://wa.me/5521979457355" target="_blank" rel="noopener">WhatsApp — (21) 97945-7355</a>
+        <a href="mailto:asilvaneto.gestordetrafego@gmail.com">asilvaneto.gestordetrafego@gmail.com</a>
+        <a href="https://linkedin.com/in/aldo-barbosa-b114452a7" target="_blank" rel="noopener">linkedin.com/in/aldo-barbosa-b114452a7</a>
+      </div>
+      <div>
+        <div class="barcode" id="barcode"></div>
+        <div class="foot-note">CONTATO VÁLIDO — SEM DATA DE VENCIMENTO</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // barra de código decorativa (visual, sem leitura real)
+  const bc = document.getElementById('barcode');
+  const widths = [2,1,3,1,1,2,1,4,1,2,1,1,3,1,2,1,1,4,2,1,3,1,1,2,1,1,4,1,2,1,3,1,1,2];
+  widths.forEach(w=>{
+    const s = document.createElement('span');
+    s.style.width = w + 'px';
+    s.style.height = (24 + (w*4)) + 'px';
+    bc.appendChild(s);
+  });
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, { threshold:.15 });
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
